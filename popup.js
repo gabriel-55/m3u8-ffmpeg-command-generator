@@ -41,8 +41,15 @@ function render() {
   videos.forEach((video, index) => {
     const card = document.createElement('label'); card.className = 'card';
     const check = document.createElement('input'); check.type = 'checkbox'; check.dataset.index = index; check.addEventListener('change', updateSelection);
-    const image = document.createElement('img'); image.className = 'thumb'; image.alt = ''; image.src = video.thumbnail || '';
-    image.onerror = () => { image.removeAttribute('src'); };
+    const thumbnail = typeof video.thumbnail === 'string' ? video.thumbnail.trim() : '';
+    if (thumbnail) {
+      card.classList.add('has-thumbnail');
+      const image = document.createElement('img'); image.className = 'thumb'; image.alt = ''; image.src = thumbnail;
+      image.onerror = () => { image.remove(); card.classList.remove('has-thumbnail'); };
+      card.append(check, image);
+    } else {
+      card.append(check);
+    }
     const details = document.createElement('div'); details.className = 'details';
     const title = document.createElement('div'); title.className = 'title'; title.textContent = video.title;
     const meta = document.createElement('div'); meta.className = 'meta-table';
@@ -53,7 +60,7 @@ function render() {
       row.append(key, val); meta.append(row);
     });
     const url = document.createElement('div'); url.className = 'url'; url.title = video.url; url.textContent = video.url;
-    details.append(title, meta, url); card.append(check, image, details); list.append(card);
+    details.append(title, meta, url); card.append(details); list.append(card);
   });
   updateSelection();
 }
