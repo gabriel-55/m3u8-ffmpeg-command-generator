@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "M3U8 FFmpeg Command Generator",
+  "version": "1.0.0",
+  "description": "Find M3U8 streams on the current page and copy FFmpeg download commands.",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_title": "M3U8 FFmpeg Command Generator",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M3U8 FFmpeg Command Generator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div><h1>M3U8 FFmpeg Command Generator</h1></div>
+    <button id="refresh" class="icon" title="Scan again" aria-label="Scan again">↻</button>
+  </header>
+  <section class="stream-heading">
+    <h2>M3U8 streams</h2>
+    <div class="toolbar"><label><input id="select-all" type="checkbox"> Select all</label><span id="count">0 found</span></div>
+  </section>
+  <main id="videos"><p class="empty">Looking for video streams…</p></main>
+  <footer><button id="copy" disabled>Copy FFmpeg commands</button><p id="status" aria-live="polite"></p></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
